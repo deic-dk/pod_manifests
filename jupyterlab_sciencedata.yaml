@@ -37,10 +37,6 @@ spec:
       value: ""
     - name: SETUP_MATHEMATICA
       value: ""
-    - name: MOUNT_SRC
-      value: "/usr/local/software"
-    - name: MOUNT_DEST
-      value: "/usr/local/software"
     - name: POD_HTTP_PORT
       value: "8888"
     - name: FILE

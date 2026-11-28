@@ -5,6 +5,8 @@ metadata:
   labels:
     # large only: MATLAB R2025b needs > 2 GiB to draw figures (OOM-killed in medium)
     types: large
+    # licensed for DTU: run_pod admits only owners whose uid ends in @dtu.dk
+    domain: dtu.dk
   annotations:
     catalog/title: "Matlab"
     catalog/category: "Scientific computing"

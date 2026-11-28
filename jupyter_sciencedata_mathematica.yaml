@@ -4,6 +4,8 @@ metadata:
   name: jupyter-mathematica
   labels:
     types: small-medium-large
+    # licensed for DTU: run_pod admits only owners whose uid ends in @dtu.dk
+    domain: dtu.dk
   annotations:
     catalog/title: "Mathematica"
     catalog/category: "Scientific computing"
