@@ -5,9 +5,6 @@ metadata:
   labels:
     app: ubuntu-noble-overleaf
     types: medium-large
-    # trial: only this user may start one (run_pod checks user+domain)
-    user: fror
-    domain: dtu.dk
   annotations:
     catalog/title: "Overleaf"
     catalog/category: "Teaching and collaboration"
