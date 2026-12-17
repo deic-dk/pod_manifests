@@ -8,6 +8,8 @@ metadata:
   name: dtu-energy-sdl-scatterlab-perqueue
   labels:
     app: dtu-energy-sdl-scatterlab-perqueue
+    # only members of this ScienceData group can start it
+    group: DTU-Energy-SDL-Ops
     types: small-medium-large
   annotations:
     # a terminal in the browser; an SSH key only adds a root shell
@@ -20,7 +22,11 @@ metadata:
 spec:
   containers:
   - name: dtu-energy-sdl-scatterlab-perqueue
-    image: alexmiame/dtu_energy_sdl_scatterlab_perqueue:0.1.0
+    image: ghcr.io/dtu-energy/dtu_energy_sdl_scatterlab_perqueue:0.1.1
+    # a folder under /storage/, chosen at launch
+    volumeMounts:
+      - name: sciencedata
+        mountPath: "/home/sciencedata/work"
     ports:
     - containerPort: 22
       protocol: TCP

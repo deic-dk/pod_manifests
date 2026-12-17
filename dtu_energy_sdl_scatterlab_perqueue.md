@@ -9,4 +9,4 @@ pq ls              # list the tasks
 
 If you restart MongoDB, run `setup.sh` to reconnect. The setup log is `/tmp/perqueue-setup.log`.
 
-This container is temporary, any files in it will be deleted after closing.
+The work folder `/home/sciencedata/work` is stored in a folder under [`/storage/`](/storage/) on ScienceData, which you choose below. Choose the same folder next time to get your files back. All other files are deleted with the container.
