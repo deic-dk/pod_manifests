@@ -1,0 +1,50 @@
+# Maintainer: Alexandra M. Imre, https://github.com/alexmiame
+#
+# SETUP_SCRIPT must not be declared here: the image sets it, and ScienceData
+# replaces a declared but empty value with /dev/null.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dtu-energy-sdl-scatterlab-perqueue
+  labels:
+    app: dtu-energy-sdl-scatterlab-perqueue
+    types: small-medium-large
+  annotations:
+    # a terminal in the browser; an SSH key only adds a root shell
+    catalog/ssh-optional: "1"
+    catalog/title: "PerQueue with browser terminal (DTU Energy SDL Scatterlab)"
+    catalog/category: "Workflows"
+    catalog/summary: "Workflow manager that keeps its queue in MongoDB"
+    catalog/featured: "0"
+    catalog/wait-for-token: "1"
+spec:
+  containers:
+  - name: dtu-energy-sdl-scatterlab-perqueue
+    image: alexmiame/dtu_energy_sdl_scatterlab_perqueue:0.1.0
+    ports:
+    - containerPort: 22
+      protocol: TCP
+    - containerPort: 7681
+      protocol: TCP
+    env:
+    - name: SSH_PUBLIC_KEY
+      value: ""
+    - name: USERNAME
+      value: "sciencedata"
+    - name: HOME_SERVER
+      value: ""
+    - name: SD_UID
+      value: ""
+    - name: PUBLIC_HOME_SERVER
+      value: ""
+    - name: NFS_RW
+      value: "yes"
+    - name: POD_HTTP_PORT
+      value: "7681"
+    securityContext:
+      capabilities:
+        add:
+          - "SYS_CHROOT"
+          - "AUDIT_WRITE"
+          - "NET_ADMIN"
+  restartPolicy: Never

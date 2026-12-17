@@ -1,0 +1,52 @@
+# Maintainer: Alexandra M. Imre, https://github.com/alexmiame
+#
+# SETUP_SCRIPT must not be declared here: the image sets it, and ScienceData
+# replaces a declared but empty value with /dev/null.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dtu-energy-sdl-scatterlab-mongodb
+  labels:
+    app: dtu-energy-sdl-scatterlab-mongodb
+    types: disk2tb-disk4tb
+  annotations:
+    # an SSH key is only needed to look inside the container
+    catalog/ssh-optional: "1"
+    catalog/title: "MongoDB for PerQueue (DTU Energy SDL Scatterlab)"
+    catalog/category: "Databases"
+    catalog/summary: "Database for PerQueue, set up automatically"
+    catalog/featured: "0"
+spec:
+  # time for start.sh to save the pod state at shutdown (default 30 s is too short)
+  terminationGracePeriodSeconds: 600
+  # MongoDB 5+ needs AVX; the Opteron nodes (peon141, peon162) lack it
+  nodeSelector:
+    avx-present: "yes"
+  containers:
+  - name: dtu-energy-sdl-scatterlab-mongodb
+    image: alexmiame/dtu_energy_sdl_scatterlab_mongodb:0.1.0
+    ports:
+    - containerPort: 22
+      protocol: TCP
+    - containerPort: 27017
+      protocol: TCP
+    env:
+    - name: SSH_PUBLIC_KEY
+      value: ""
+    - name: USERNAME
+      value: "sciencedata"
+    - name: HOME_SERVER
+      value: ""
+    - name: SD_UID
+      value: ""
+    - name: PUBLIC_HOME_SERVER
+      value: ""
+    - name: POD_EXTRA_PORTS
+      value: "27017"
+    securityContext:
+      capabilities:
+        add:
+          - "SYS_CHROOT"
+          - "AUDIT_WRITE"
+          - "NET_ADMIN"
+  restartPolicy: Never
