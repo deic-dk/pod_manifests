@@ -8,6 +8,8 @@ metadata:
   name: dtu-energy-sdl-scatterlab-mongodb
   labels:
     app: dtu-energy-sdl-scatterlab-mongodb
+    # only members of this ScienceData group can start it
+    group: DTU-Energy-SDL-Ops
     types: disk2tb-disk4tb
   annotations:
     # an SSH key is only needed to look inside the container
@@ -24,7 +26,7 @@ spec:
     avx-present: "yes"
   containers:
   - name: dtu-energy-sdl-scatterlab-mongodb
-    image: alexmiame/dtu_energy_sdl_scatterlab_mongodb:0.1.0
+    image: ghcr.io/dtu-energy/dtu_energy_sdl_scatterlab_mongodb:0.1.1
     ports:
     - containerPort: 22
       protocol: TCP
